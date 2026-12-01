@@ -4,7 +4,7 @@ Working with durations made easy.
 
 [![Current version](https://img.shields.io/packagist/v/gamez/duration.svg)](https://packagist.org/packages/gamez/duration)
 ![Supported PHP version](https://img.shields.io/packagist/php-v/gamez/duration.svg)
-[![Code Coverage](https://codecov.io/gh/jeromegamez/duration-php/branch/master/graph/badge.svg)](https://codecov.io/gh/jeromegamez/duration-php)
+[![Code Coverage](https://codecov.io/gh/jeromegamez/duration-php/branch/main/graph/badge.svg)](https://codecov.io/gh/jeromegamez/duration-php)
 [![Sponsor](https://img.shields.io/static/v1?logo=GitHub&label=Sponsor&message=%E2%9D%A4&color=ff69b4)](https://github.com/sponsors/jeromegamez)
 
 Do you like to use `DateInterval` to compute and work with durations? Me neither, so let's fix that!
@@ -16,7 +16,6 @@ Do you like to use `DateInterval` to compute and work with durations? Me neither
   * [Transformations](#transformations)
   * [Comparisons](#comparisons)
   * [Operations](#operations)
-* [Roadmap](#roadmap)
 
 ---
 
@@ -91,8 +90,8 @@ calendar-relative behavior is intended.
 When transformed, a Duration will be
 
 * converted to a DateInterval representation
-* optimized in the sense that an input value of 60 seconds would result in an output value of "1 minute", 
-  for example "PT60S" would be converted to "PT1H"
+* optimized in the sense that an input value of 60 seconds would result in an output value of "1 minute",
+  for example "PT60S" would be converted to "PT1M"
 
 ```php
 use Gamez\Duration;
@@ -141,13 +140,4 @@ echo $thirty->dividedBy(2.5); // PT12S
 $thirty->multipliedBy(-1); // InvalidArgumentException
 $thirty->withSubtracted('31 seconds'); // InvalidArgumentException
 ```
-
----
-
-## Roadmap
-
-* Support more input formats
-* Add "output for humans" (like colon notation)
-* Support precision (similar to [spatie/period](https://github.com/spatie/period))
-* ...
 
